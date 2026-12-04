@@ -1,0 +1,132 @@
+
+import random
+
+starting_money:int = 1000
+
+spades_symbol = "♠"
+hearts_symbol = "♥"
+clubs_symbol = "♣"
+diamonds_symbol = "♦"
+
+spades = []
+hearts = []
+clubs = []
+diamonds = []
+
+deck = []
+
+used_cards = []
+community_cards = []
+
+playerNames = ["You", "Mark", "John", "Mary", "Jamal", "Joe", "Donald", "Max"]
+players = {}
+
+
+
+def main():
+    create_a_deck_of_cards()
+    generate_community_cards()
+
+    playerCount = 0
+    while playerCount == 0:
+        a = int(input("How many players will be playing?\nMinimum: 2, Maximum: 8\n"))
+        if 2 <= a <= 8:
+            playerCount = a
+        else:
+            print("Invalid input\n")
+
+
+    deal_cards_to_players(playerCount)
+
+    print(players)
+
+    '''
+    print(spades)
+    print(hearts)
+    print(clubs)
+    print(diamonds)
+    '''
+
+
+
+
+    #print(community_cards)
+    #print(used_cards)
+    #print(random_card())
+
+
+
+
+
+
+def deal_cards_to_players(number_of_players:int):
+    for i in range(number_of_players):
+        players[f"player{i}"] = {"name":playerNames[i], "card1":random_card(), "card2":random_card()}
+    return None
+
+def generate_community_cards():
+    # generate community cards
+    while True:
+        if len(community_cards) == 5:
+            break
+        elif len(community_cards) < 5:
+            community_cards.append(random_card())
+    return None
+
+
+def create_a_deck_of_cards():
+    # Create card values
+    for i in range(1, 14):
+        if i == 1:
+            spades.append("A")
+            hearts.append("A")
+            clubs.append("A")
+            diamonds.append("A")
+        elif i < 11:
+            spades.append(str(i))
+            hearts.append(str(i))
+            clubs.append(str(i))
+            diamonds.append(str(i))
+        elif i == 11:
+            spades.append("J")
+            hearts.append("J")
+            clubs.append("J")
+            diamonds.append("J")
+        elif i == 12:
+            spades.append("Q")
+            hearts.append("Q")
+            clubs.append("Q")
+            diamonds.append("Q")
+        elif i == 13:
+            spades.append("K")
+            hearts.append("K")
+            clubs.append("K")
+            diamonds.append("K")
+
+    # add suits to values
+    for i in range(0, len(spades)):
+        spades[i] += (spades_symbol)
+        hearts[i] += (hearts_symbol)
+        clubs[i] += (clubs_symbol)
+        diamonds[i] += (diamonds_symbol)
+
+    # put it all into a deck
+    for i in range(len(spades)):
+        deck.append(spades[i])
+        deck.append(hearts[i])
+        deck.append(clubs[i])
+        deck.append(diamonds[i])
+    return None
+
+def random_card():
+    while True:
+        possible_card = random.choice(deck)
+        if possible_card not in used_cards:
+            used_cards.append(possible_card)
+            return possible_card
+
+
+
+main()
+
+#deal_to_a_player(1)
