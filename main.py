@@ -1,7 +1,9 @@
 
 import random
 
-starting_money:int = 1000
+starting_money:int = 1000   # default value
+#minStartingMoney:int = 500
+#maxStartingMoney:int = 10000
 
 spades_symbol = "♠"
 hearts_symbol = "♥"
@@ -19,8 +21,10 @@ used_cards = []
 community_cards = []
 
 playerNames = ["You", "Mark", "John", "Mary", "Jamal", "Joe", "Donald", "Max"]
-players = {}
-
+minPlayers:int = 2
+maxPlayers:int = len(playerNames)
+defaultPlayerCount:int = 6
+playerInfo = {}
 
 
 def main():
@@ -29,16 +33,28 @@ def main():
 
     playerCount = 0
     while playerCount == 0:
-        a = int(input("How many players will be playing?\nMinimum: 2, Maximum: 8\n"))
-        if 2 <= a <= 8:
-            playerCount = a
+        a = input("How many players will be playing?\nMin: 2, Max: 8\n")
+        if a == "":
+            playerCount = defaultPlayerCount
+            break
         else:
-            print("Invalid input\n")
+            try:
+                a = int(a)
+                if minPlayers <= a <= maxPlayers:
+                    playerCount = a
+                else:
+                    print("Invalid input\n")
+            except:
+                print("Invalid input\n")
+
+
 
 
     deal_cards_to_players(playerCount)
 
-    print(players)
+
+
+    print(playerInfo)
 
     '''
     print(spades)
@@ -61,7 +77,12 @@ def main():
 
 def deal_cards_to_players(number_of_players:int):
     for i in range(number_of_players):
-        players[f"player{i}"] = {"name":playerNames[i], "card1":random_card(), "card2":random_card()}
+        playerInfo[f"player{i}"] = {"name":playerNames[i], "money":starting_money, "card1":random_card(), "card2":random_card()}
+    return None
+
+def create_players(number_of_players:int):
+    for i in range(number_of_players):
+        playerInfo[f"player{i}"] = {"name":playerNames[i], "money":starting_money, "card1":random_card(), "card2":random_card()}
     return None
 
 def generate_community_cards():
@@ -72,7 +93,6 @@ def generate_community_cards():
         elif len(community_cards) < 5:
             community_cards.append(random_card())
     return None
-
 
 def create_a_deck_of_cards():
     # Create card values
