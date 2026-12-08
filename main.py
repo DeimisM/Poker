@@ -31,6 +31,7 @@ def main():
     create_a_deck_of_cards()
     generate_community_cards()
 
+    # Acquires the number of players
     playerCount = 0
     while playerCount == 0:
         a = input("How many players will be playing?\nMin: 2, Max: 8\n")
@@ -47,21 +48,13 @@ def main():
             except:
                 print("Invalid input\n")
 
+    create_players(playerCount)
 
 
 
-    deal_cards_to_players(playerCount)
-
-
-
+    deal_cards_to_players()
     print(playerInfo)
 
-    '''
-    print(spades)
-    print(hearts)
-    print(clubs)
-    print(diamonds)
-    '''
 
 
 
@@ -75,18 +68,26 @@ def main():
 
 
 
-def deal_cards_to_players(number_of_players:int):
-    for i in range(number_of_players):
-        playerInfo[f"player{i}"] = {"name":playerNames[i], "money":starting_money, "card1":random_card(), "card2":random_card()}
+def deal_cards_to_players():
+    '''
+    Deals cards to every player
+    '''
+    for i in playerInfo:
+        playerInfo[i].update({"card1":random_card(), "card2":random_card()})
     return None
 
 def create_players(number_of_players:int):
+    '''
+    Creates the amount of players specified and assigns them names, money
+    '''
     for i in range(number_of_players):
-        playerInfo[f"player{i}"] = {"name":playerNames[i], "money":starting_money, "card1":random_card(), "card2":random_card()}
+        playerInfo[f"player{i}"] = {"name":playerNames[i], "money":starting_money}
     return None
 
 def generate_community_cards():
-    # generate community cards
+    '''
+    generate community cards (5)
+    '''
     while True:
         if len(community_cards) == 5:
             break
@@ -139,6 +140,9 @@ def create_a_deck_of_cards():
     return None
 
 def random_card():
+    '''
+    Returns a random card from the deck
+    '''
     while True:
         possible_card = random.choice(deck)
         if possible_card not in used_cards:
