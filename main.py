@@ -1,10 +1,6 @@
 
 import random
 
-starting_money:int = 1000   # default value
-#minStartingMoney:int = 500
-#maxStartingMoney:int = 10000
-
 spades_symbol = "♠"
 hearts_symbol = "♥"
 clubs_symbol = "♣"
@@ -20,11 +16,29 @@ deck = []
 used_cards = []
 community_cards = []
 
+# players 0, 1, 2 and etc.
 playerNames = ["You", "Mark", "John", "Mary", "Jamal", "Joe", "Donald", "Max"]
 minPlayers:int = 2
 maxPlayers:int = len(playerNames)
 defaultPlayerCount:int = 6
 playerInfo = {}
+
+# cash vars
+starting_money:int = 1000   # default value
+#minStartingMoney:int = 500
+#maxStartingMoney:int = 10000
+small_blind_bet:int = 5
+big_blind_bet:int = 2 * small_blind_bet
+current_bet:int = big_blind_bet
+#pot:int = 0
+
+# turn vars stored as a number; default values
+who_is_small_blind:int = 0
+who_is_big_blind:int = 1
+whose_turn_it_is:int = who_is_big_blind + 1
+
+# for bot logic:
+game_stage:int = 0      # 0 = preflop;   1 = flop;   2 = turn;   3 = river;   4 = showdown
 
 
 def main():
@@ -50,21 +64,42 @@ def main():
 
     create_players(playerCount)
 
+    '''
+    note to self:
+    1. Implement losing for player and bots (when cash < 0)
+    2. Implement bot logic for actions
+    '''
+
+
+    print(playerInfo[f"player{who_is_small_blind}"]["money"])
+    print(playerInfo[f"player{who_is_big_blind}"]["money"])
+
+    keep_playing = True
+    while keep_playing == True:
+        # the game starts (preflop)
+        global pot
+        pot = 0
+
+        playerInfo[f"player{who_is_small_blind}"]["money"] -= small_blind_bet
+        pot += small_blind_bet
+        playerInfo[f"player{who_is_big_blind}"]["money"] -= big_blind_bet
+        pot += big_blind_bet
+
+
+
+
+        # flop
+        break
+
+    print(playerInfo[f"player{who_is_small_blind}"]["money"])
+    print(playerInfo[f"player{who_is_big_blind}"]["money"])
+    print(pot)
+
+
 
 
     deal_cards_to_players()
-    print(playerInfo)
-
-
-
-
-
-    #print(community_cards)
-    #print(used_cards)
-    #print(random_card())
-
-
-
+    #print(playerInfo)
 
 
 
